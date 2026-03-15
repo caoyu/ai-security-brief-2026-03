@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 安全简报 2026 | 深度解析最新威胁态势</title>
+    <meta name="description" content="2026 年 3 月 AI 安全深度简报：OpenClaw 攻击事件、APT 威胁升级、云厂商安全动态、防御策略全解析">
+    <meta name="author" content="AI Security Brief">
+    <meta name="keywords" content="AI 安全，网络安全，APT，勒索软件，云安全，2026 威胁报告">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI 安全简报 2026 | 深度解析最新威胁态势">
+    <meta property="og:description" content="2026 年 3 月 AI 安全深度简报：OpenClaw 攻击事件、APT 威胁升级、云厂商安全动态">
+    <meta property="og:type" content="article">
+    <meta property="og:published_time" content="2026-03-15">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg) 100%);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .toc h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .toc li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .toc li a:hover {
+            background: var(--bg-tertiary);
+            color: var(--primary);
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title .icon {
+            font-size: 2.5rem;
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .tag-critical {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        .tag-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .tag-info {
+            background: rgba(37, 99, 235, 0.2);
+            color: var(--primary);
+        }
+        
+        .card-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .card-content ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+        
+        .card-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        td {
+            color: var(--text-secondary);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover td {
+            background: var(--bg-tertiary);
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        /* Callout */
+        .callout {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+        
+        .callout-info {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .callout-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--warning);
+        }
+        
+        .callout-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+        }
+        
+        .callout-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success);
+        }
+        
+        .callout h4 {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🛡️ AI Security Brief</div>
+                <ul class="nav-links">
+                    <li><a href="#events">重大事件</a></li>
+                    <li><a href="#trends">风险趋势</a></li>
+                    <li><a href="#cloud">云厂商</a></li>
+                    <li><a href="#vendors">安全厂商</a></li>
+                    <li><a href="#defense">防御建议</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero-badge">2026 年 3 月简报</span>
+            <h1>AI 安全深度解析<br><span>最新威胁态势全景图</span></h1>
+            <div class="hero-meta">
+                <span>📅 2026 年 3 月 15 日</span>
+                <span>⏱️ 阅读时间 12 分钟</span>
+                <span>📊 来源 10+ 权威报告</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul>
+                <li><a href="#events">🔴 重大安全事件</a></li>
+                <li><a href="#trends">⚠️ 核心风险趋势</a></li>
+                <li><a href="#cloud">☁️ 云厂商安全动态</a></li>
+                <li><a href="#vendors">🏢 安全厂商新闻</a></li>
+                <li><a href="#policy">📋 政策与合规</a></li>
+                <li><a href="#defense">🎯 防御建议</a></li>
+            </ul>
+        </div>
+
+        <!-- Major Events -->
+        <section id="events">
+            <h2 class="section-title">
+                <span class="icon">🔴</span>
+                重大安全事件
+            </h2>
+            
+            <div class="card-grid">
+                <div class="card animate">
+                    <div class="card-header">
+                        <span class="card-icon">🎯</span>
+                        <div>
+                            <h3>OpenClaw 遭遇全链条攻击</h3>
+                            <span class="card-tag tag-critical">严重</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>开源 AI Agent 项目 OpenClaw 遭遇 NPM 恶意依赖包、GitHub 伪造仓库供应链投毒攻击。</p>
+                        <ul>
+                            <li><strong>暴露面:</strong> 全球超 27 万个实例暴露在公网，约 40% 与 APT 组织关联</li>
+                            <li><strong>攻击者:</strong> 朝鲜 APT37/Kimsuky、俄罗斯 APT28/Sandworm 等国家级组织</li>
+                            <li><strong>风险:</strong> 被攻陷主机可成为深入企业内网的跳板</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card animate delay-1">
+                    <div class="card-header">
+                        <span class="card-icon">🔐</span>
+                        <div>
+                            <h3>ChatGPT 凭证大规模泄露</h3>
+                            <span class="card-tag tag-warning">高危</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>2025 年超 30 万个 ChatGPT 凭证被信息窃取恶意软件泄露，AI 平台凭证风险已与其他核心 SaaS 相当。</p>
+                        <ul>
+                            <li>攻击者可操纵 AI 输出结果</li>
+                            <li>窃取对话中的敏感数据</li>
+                            <li>注入恶意提示词</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card animate delay-2">
+                    <div class="card-header">
+                        <span class="card-icon">🕵️</span>
+                        <div>
+                            <h3>APT 攻击升级</h3>
+                            <span class="card-tag tag-critical">严重</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>北美及台海方向 APT 组织活动频繁，针对我国关键基础设施和高科技企业。</p>
+                        <ul>
+                            <li><strong>APT-C-40(NSA):</strong> 针对智慧能源、数字信息企业、国家授时中心</li>
+                            <li><strong>台资通电军:</strong> 持续针对政府、科研、国防科技企业进行网络间谍活动</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Risk Trends -->
+        <section id="trends">
+            <h2 class="section-title">
+                <span class="icon">⚠️</span>
+                核心风险趋势
+            </h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">29 分钟</div>
+                    <div class="stat-label">平均突破时间<br>(从 48 分钟下降 65%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">82%</div>
+                    <div class="stat-label">无恶意软件攻击占比</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">AI 赋能攻击者增长</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">49%</div>
+                    <div class="stat-label">勒索软件组织增长</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4 倍</div>
+                    <div class="stat-label">供应链攻击增长<br>(自 2020 年)</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>风险领域</th>
+                            <th>关键数据</th>
+                            <th>影响</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>攻击速度</td>
+                            <td>极端案例仅 27 秒突破</td>
+                            <td>AI 驱动自动化侦察和攻击路径优化</td>
+                        </tr>
+                        <tr>
+                            <td>无恶意软件攻击</td>
+                            <td>82% 的攻击</td>
+                            <td>利用合法凭证、系统内置工具、信任关系</td>
+                        </tr>
+                        <tr>
+                            <td>AI 赋能攻击者</td>
+                            <td>同比增加 89%</td>
+                            <td>社会工程学 +109%，防御规避 +134%</td>
+                        </tr>
+                        <tr>
+                            <td>勒索软件</td>
+                            <td>活跃组织 +49%</td>
+                            <td>攻击门槛降低，AI 自动化普及</td>
+                        </tr>
+                        <tr>
+                            <td>供应链攻击</td>
+                            <td>增长近 4 倍</td>
+                            <td>瞄准软件构建部署环境、SaaS 集成</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout callout-warning">
+                <h4>🚨 2026 年需警惕的新型威胁</h4>
+                <ol>
+                    <li><strong>恶意 AI 智能体</strong>混迹合法智能体，传统欺诈检测手段濒临失效</li>
+                    <li><strong>AI 加速软件供应链攻击</strong>，单次隐蔽入侵可快速传播</li>
+                    <li><strong>多云环境自主攻击链</strong>，AI 驱动攻击自主发现配置错误并传播</li>
+                    <li><strong>AI 驱动冒充身份攻击</strong>，模仿真实员工数字"节奏"，难以区分</li>
+                    <li><strong>深度伪造音视频</strong>在诈骗和身份绕过中应用显著增加</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Cloud Providers -->
+        <section id="cloud">
+            <h2 class="section-title">
+                <span class="icon">☁️</span>
+                云厂商安全动态
+            </h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔶</span>
+                        <div>
+                            <h3>阿里云</h3>
+                            <span class="card-tag tag-info">市场目标 80%</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>目标：拿下 2026 年中国 AI 云市场增量的 80%</li>
+                            <li>高防服务器：全球领先 DDoS 攻击样本库</li>
+                            <li>芯片布局：平头哥"真武 810E"高端 AI 芯片上线</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔴</span>
+                        <div>
+                            <h3>华为云</h3>
+                            <span class="card-tag tag-info">云原生安全</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>主张："云上安全要交给云厂商"</li>
+                            <li>云防火墙 CFW：一键开启 12000+IPS 签名防护</li>
+                            <li>主机安全 HSS：覆盖 99% 已知勒索病毒</li>
+                            <li>芯片级安全：麒麟芯片端到端加密，等保三级</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔵</span>
+                        <div>
+                            <h3>火山引擎</h3>
+                            <span class="card-tag tag-info">新兴势力</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>春晚合作伙伴：19 亿次 AI 互动、633 亿 tokens 峰值</li>
+                            <li>客户争夺："截胡"理想汽车近 3 亿元大单</li>
+                            <li>与比亚迪达成智能座舱深度合作</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Vendors -->
+        <section id="vendors">
+            <h2 class="section-title">
+                <span class="icon">🏢</span>
+                安全厂商动态
+            </h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔷</span>
+                        <div>
+                            <h3>IBM X-Force</h3>
+                            <span class="card-tag tag-info">威胁报告</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>《2026 年 X-Force 威胁情报指数报告》</p>
+                        <ul>
+                            <li>漏洞利用占响应事件总数的 40%</li>
+                            <li>供应链漏洞自 2020 年增长近 4 倍</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔴</span>
+                        <div>
+                            <h3>CrowdStrike</h3>
+                            <span class="card-tag tag-info">全球威胁报告</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>《2026 全球威胁报告》</p>
+                        <ul>
+                            <li>AI 赋能攻击链全面进化</li>
+                            <li>针对 AI 系统的提示词注入攻击出现</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🟠</span>
+                        <div>
+                            <h3>Cloudflare</h3>
+                            <span class="card-tag tag-info">工业化犯罪</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>《2026 威胁报告》</p>
+                        <ul>
+                            <li>网络犯罪达工业化规模</li>
+                            <li>每日阻止超 2340 亿威胁</li>
+                            <li>DDoS 攻击达 31.4 Tbps</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🟢</span>
+                        <div>
+                            <h3>360 数字安全</h3>
+                            <span class="card-tag tag-warning">勒索软件</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>2026 年 1 月威胁分析</p>
+                        <ul>
+                            <li>70% 感染设备未安装安全软件</li>
+                            <li>新增 BravoX、ClearWater 等勒索家族</li>
+                            <li>18 个中国组织遭遇双重勒索</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔵</span>
+                        <div>
+                            <h3>安恒信息</h3>
+                            <span class="card-tag tag-info">后量子密码</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>后量子安全产品矩阵</p>
+                        <ul>
+                            <li>2030 年为"量子威胁"临界点</li>
+                            <li>PQC 市场年复合增长率 20-40%</li>
+                            <li>推出后量子加密卡等全栈产品</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Policy -->
+        <section id="policy">
+            <h2 class="section-title">
+                <span class="icon">📋</span>
+                政策与合规
+            </h2>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🇨🇳</span>
+                        <div>
+                            <h3>中国</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>新修改《网络安全法》2026 年 1 月 1 日施行</li>
+                            <li>《人工智能拟人化互动服务管理暂行办法》征求意见</li>
+                            <li>广电总局开展"AI 魔改"视频专项治理</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🌍</span>
+                        <div>
+                            <h3>全球协同</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>中、美、欧形成差异化 AI 治理框架</li>
+                            <li>合规从"软性建议"转为"准入前置"</li>
+                            <li>可审计、可问责成为核心要求</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Defense Recommendations -->
+        <section id="defense">
+            <h2 class="section-title">
+                <span class="icon">🎯</span>
+                防御建议
+            </h2>
+
+            <div class="callout callout-danger">
+                <h4>🚨 立即行动</h4>
+                <p>检查暴露在公网的 AI Agent 实例，强化认证和访问控制</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔐</span>
+                        <div>
+                            <h3>身份安全</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>对 AI 平台凭证强制执行强身份验证和条件访问控制</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🔗</span>
+                        <div>
+                            <h3>供应链防护</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>加强 CI/CD 流水线、依赖项、云构建系统的安全审计</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🛡️</span>
+                        <div>
+                            <h3>零信任架构</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>建立"身份 - 设备 - 网络"动态授权机制</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🤖</span>
+                        <div>
+                            <h3>AI 驱动防御</h3>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>采用 AI 驱动的先发式安全系统，结合 XDR 统一安全运维</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout callout-info">
+                <h4>💡 关键洞察</h4>
+                <p>2026 年网络安全攻防对抗的核心已从技术创新转向<strong>运营效能、响应速度与系统融合能力</strong>的较量。防御者必须从被动的基础设施防御转向主动的、以身份为中心的韧性模型。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo">🛡️ AI Security Brief</div>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">深度解析 AI 安全威胁态势</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">GitHub</a>
+                    <a href="#">RSS</a>
+                    <a href="#">关于</a>
+                </div>
+            </div>
+            <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem; font-size: 0.875rem;">
+                © 2026 AI Security Brief. 数据来源：IBM X-Force, CrowdStrike, Cloudflare, 360, 安恒信息等权威报告
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
